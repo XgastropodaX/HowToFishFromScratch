@@ -4,18 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://c7vkfwbc0nwmd" path="res://assets/ui/handtest.png" id="2_ormsd"]
 [ext_resource type="Script" uid="uid://b67c6ucj1dwco" path="res://main.gd" id="3_ho8i8"]
 [ext_resource type="PackedScene" uid="uid://dkkb67cgp7fpg" path="res://player/baghead.tscn" id="5_a8ig1"]
+[ext_resource type="PackedScene" uid="uid://bicbx37vqyqf4" path="res://HUD/bag_map.tscn" id="5_qjyhv"]
 [ext_resource type="Script" uid="uid://dkt7kjur5tjti" path="res://scripts/senses.gd" id="8_ormsd"]
 [ext_resource type="Script" uid="uid://yndsexnxuy5f" path="res://scripts/ui/held_item.gd" id="9_ho8i8"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_8xn2g"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_b541n"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_n787p"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_6a2vb"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_t4mou"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=1083433282]
 layer = 1000
@@ -78,53 +69,6 @@ process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.875368, 0, 0)
 script = ExtResource("3_ho8i8")
 
-[node name="walls" type="Node3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world" unique_id=270920400]
-
-[node name="floor" type="MeshInstance3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls" unique_id=1947122771]
-transform = Transform3D(10.812698, 0, 0, 0, 1, 0, 0, 0, 11.187109, 0, -16.567322, 0)
-mesh = SubResource("BoxMesh_8xn2g")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/floor" unique_id=150319547]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/floor/StaticBody3D" unique_id=582853725]
-shape = SubResource("BoxShape3D_b541n")
-
-[node name="floor2" type="MeshInstance3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls" unique_id=1301725731]
-transform = Transform3D(10.812698, 0, 0, 0, 1, 0, 0, 0, 11.187109, 0, -4.6879606, 0)
-mesh = SubResource("BoxMesh_8xn2g")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/floor2" unique_id=1558598294]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/floor2/StaticBody3D" unique_id=1528244474]
-shape = SubResource("BoxShape3D_b541n")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls" unique_id=141091589]
-transform = Transform3D(-9.397271e-08, 0, 11.187108, 0, 12.951118, 0, -2.149845, 0, -4.8900404e-07, -0.13626671, -11.069818, -5.593276)
-mesh = SubResource("BoxMesh_8xn2g")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/MeshInstance3D2" unique_id=933989090]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/MeshInstance3D2/StaticBody3D" unique_id=1396099275]
-shape = SubResource("BoxShape3D_n787p")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls" unique_id=483116818]
-transform = Transform3D(-2.149845, 0, -9.780081e-07, 0, 12.951118, 0, 1.8794542e-07, 0, -11.187108, -6.9146442, -11.069818, -1.0867581)
-mesh = SubResource("BoxMesh_8xn2g")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/MeshInstance3D3" unique_id=674342819]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/MeshInstance3D3/StaticBody3D" unique_id=477035224]
-shape = SubResource("BoxShape3D_6a2vb")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls" unique_id=1838976334]
-transform = Transform3D(-2.149845, 0, -9.780081e-07, 0, 12.951118, 0, 1.8794542e-07, 0, -11.187108, 6.205349, -11.069818, -1.0867581)
-mesh = SubResource("BoxMesh_8xn2g")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/MeshInstance3D4" unique_id=939192778]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world/walls/MeshInstance3D4/StaticBody3D" unique_id=169680738]
-shape = SubResource("BoxShape3D_t4mou")
-
 [node name="boxes" type="Node3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world" unique_id=2111125323]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.531912, 0)
 
@@ -136,6 +80,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.519323, 4.6451473)
 
 [node name="spawnmarker" type="Marker3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=1227626141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.709105, -10.917953, 0)
+
+[node name="BagMap" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=1231712600 instance=ExtResource("5_qjyhv")]
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -31.015215, -16.231255, -3.4133952)
 
 [node name="SubViewportContainer2" type="SubViewportContainer" parent="Bag/GridContainer" unique_id=1465085741]
 layout_mode = 2

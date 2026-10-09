@@ -8,6 +8,9 @@ class_name FuncGodotMap extends Node3D
 ## If your map is not building correctly, double check your [member map_settings] to make sure you're using 
 ## the correct [FuncGodotMapSettings].
 
+
+
+
 const _SIGNATURE: String = "[MAP]"
 
 ## Bitflag settings that control various aspects of the build process.

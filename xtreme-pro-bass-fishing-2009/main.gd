@@ -11,9 +11,9 @@ func _process(delta: float) -> void:
 	if grabbed_object:
 		if grabbed_object is RigidBody3D:
 			lift_item(grabbed_object,get_grab_position(),delta)
-		else:
-			grabbed_object.position = get_grab_position()
-		
+		#else:
+			#grabbed_object.position = get_grab_position()
+		#this breaks it so that it will grab the map itself. right now commenting this line of code literally does nothing so lets hoppe it stays that way :) 
 		
 
 
