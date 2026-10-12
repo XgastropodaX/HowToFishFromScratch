@@ -13,7 +13,7 @@ config_version=5
 config/name="XtremeProBassFishing2009"
 run/main_scene="uid://bxqhfld7n73xh"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://csux5o7fv328g"
 
 [autoload]
 

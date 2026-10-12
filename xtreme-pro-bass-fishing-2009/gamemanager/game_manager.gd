@@ -60,6 +60,7 @@ func dialogue(balloon,script,text,interactable):
 	balloon_node.exterior_change_signal.connect(exterior_change)
 	balloon_node.kill_dave_matthews.connect(dave_matthews)
 	balloon_node.change_portrait.connect(change_animation)
+	balloon_node.change_balloon.connect(change_balloon)
 
 func get_item(item: String, type: String):
 	inventory.append({"item": item, "type": type})
@@ -74,7 +75,27 @@ func exterior_change(change):
 func change_animation(change_animation):
 	get_node("Menus/HUD/LovelyPortrait").animation = change_animation
 	
+	
+################################################################################
+#Full Screen
+################################################################################
+func change_balloon(change_balloon):
+	match change_balloon:
+		"full":
+			var SCRIPT = load("res://Dialogue/writing/lovelyRoom1.dialogue")
+			var BALLOON = load("res://Dialogue/FullBalloon/Fullballoon.tscn")
+			dialogue(BALLOON,SCRIPT,"fulltest",self)
 
+		_:
+			print("nope...try again!")
+
+################################################################################
+#FullCGChange
+################################################################################
+func change_cg(change_animation):
+	get_node("Menus/HUD/LovelyPortrait").animation = change_animation
+	
+			
 ################################################################################
 #Dave Matthews
 ################################################################################

@@ -45,8 +45,8 @@ script = ExtResource("7_nc6ru")
 metadata/Dialogue = "start"
 metadata/Click_Distance = 10
 metadata/Script = "res://Dialogue/writing/test.dialogue"
-metadata/Balloon = "res://Dialogue/Talking Balloon/balloon.tscn"
 metadata/Name = "My Unmade Bed"
+metadata/Balloon = "res://Dialogue/Talking Balloon/balloon.tscn"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/LowPolybed/Collision" unique_id=67663361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09008896, 0.55285645, 0.024964333)

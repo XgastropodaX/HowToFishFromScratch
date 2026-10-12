@@ -20,6 +20,10 @@ sky = SubResource("Sky_hb8io")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l0kak"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_l0kak"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6euoa"]
+
 [node name="World" type="Node3D" unique_id=474530179]
 process_mode = 3
 
@@ -76,6 +80,17 @@ metadata/Name = "Gun"
 shape = SubResource("BoxShape3D_l0kak")
 
 [node name="characters" type="Node3D" parent="." unique_id=1820371277]
+
+[node name="tptest" type="Node3D" parent="." unique_id=1430173337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7890525, 0, -3.416505)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="tptest" unique_id=930620214]
+mesh = SubResource("BoxMesh_l0kak")
+
+[node name="Area3D" type="Area3D" parent="tptest/MeshInstance3D" unique_id=1132159524]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="tptest/MeshInstance3D/Area3D" unique_id=257050573]
+shape = SubResource("BoxShape3D_6euoa")
 
 [connection signal="input_event" from="interactables/props/testbox/Collision" to="interactables/props/testbox/Collision" method="_on_input_event"]
 [connection signal="mouse_entered" from="interactables/props/testbox/Collision" to="interactables/props/testbox/Collision" method="_on_mouse_entered"]
