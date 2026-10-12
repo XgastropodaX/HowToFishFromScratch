@@ -12,6 +12,7 @@
 layer = 1000
 
 [node name="Bag" type="Control" parent="." unique_id=279997884]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,7 +61,7 @@ physics_object_picking = true
 physics_object_picking_sort = true
 physics_object_picking_first_only = true
 size = Vector2i(545, 652)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Bag/GridContainer/SubViewportContainer/SubViewport" unique_id=658943313]
 
@@ -91,7 +92,7 @@ layout_mode = 2
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(342, 642)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="Held" type="CanvasLayer" parent="Bag/GridContainer/SubViewportContainer2/SubViewport2" unique_id=1988894530]
 script = ExtResource("9_ho8i8")

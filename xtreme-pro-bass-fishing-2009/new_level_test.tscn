@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://micgqgikyxmq" path="res://trenchbroom/testbroom.tscn" id="3_0cbvj"]
 [ext_resource type="PackedScene" uid="uid://bxyhoca7c8hau" path="res://HUD/menus.tscn" id="3_xxrkp"]
 [ext_resource type="PackedScene" uid="uid://cusvlf5f1thoh" path="res://inventory.tscn" id="4_0cbvj"]
+[ext_resource type="PackedScene" uid="uid://ciwprio80q7ir" path="res://systems/boards.tscn" id="5_pyiax"]
 [ext_resource type="PackedScene" uid="uid://c5kvn4s5k34a5" path="res://meshes/LowPolybed.glb" id="6_0cbvj"]
 [ext_resource type="Script" uid="uid://dj86lup4tx745" path="res://meshes/propinteract3.tscn.gd" id="7_nc6ru"]
 [ext_resource type="PackedScene" uid="uid://j4dloejw85ds" path="res://meshes/Nighttable.glb" id="8_5jd1l"]
@@ -27,6 +28,9 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.6608095, 2.0920439, 
 [node name="Inventory" parent="GameManager" unique_id=1083433282 instance=ExtResource("4_0cbvj")]
 
 [node name="Menus" parent="GameManager" unique_id=273361858 instance=ExtResource("3_xxrkp")]
+
+[node name="Boards" parent="GameManager" unique_id=207167512 instance=ExtResource("5_pyiax")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2653675, 2.1879952, 0.53717184)
 
 [node name="Testbroom" parent="." unique_id=917482156 instance=ExtResource("3_0cbvj")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
@@ -84,6 +88,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, -1.961
 
 [node name="GibbleZone" type="Node3D" parent="." unique_id=10434479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, -2.58035)
+
+[node name="Blockades" type="Node3D" parent="." unique_id=439952198]
 
 [connection signal="input_event" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_input_event"]
 [connection signal="mouse_entered" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_mouse_entered"]

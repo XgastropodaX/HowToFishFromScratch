@@ -7,6 +7,7 @@ extends CanvasLayer
 signal dialogue_change_signal
 signal exterior_change_signal
 signal kill_dave_matthews
+signal change_portrait
 
 @onready var background: TextureRect = $Balloon/Background
 
@@ -157,6 +158,8 @@ func apply_dialogue_line() -> void:
 		next_dialogue = dialogue_line.get_tag_value("next")
 	if not dialogue_line.get_tag_value("kill") == "":
 		kill_dave_matthews.emit(dialogue_line.get_tag_value("kill"))
+	if not dialogue_line.get_tag_value("sprite") == "":
+		change_portrait.emit(dialogue_line.get_tag_value("sprite"))
 		
 	match tr(dialogue_line.character):
 		"Fisher":

@@ -10,11 +10,11 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
 		if get_tree().paused:
 			print("unpaused")
-			visible = false
+			self.visible = false
 			get_tree().paused = false
 		else:
 			print("HEY!")
-			visible = true
+			self.visible = true
 			get_tree().paused = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,5 +23,5 @@ func _process(delta: float) -> void:
 
 
 func _on_resume_pressed() -> void:
-	visible = false
+	self.visible = false
 	get_tree().paused = false

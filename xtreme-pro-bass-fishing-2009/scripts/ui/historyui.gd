@@ -2,6 +2,7 @@ extends Control
 
 @onready var rich_label: RichTextLabel = $RichTextLabel
 var histon = false
+@onready var player: CharacterBody3D = $"../../../Player"
 
 
 func show_history() -> void:
@@ -35,11 +36,13 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("hist"):
 		if histon == false:
+			player.moveable = false
 			visible = not histon
 			print("history on")
 			rich_label.modulate.a = 1
 			show_history()
 		elif histon == true:
+			player.moveable = true
 			visible = not histon
 			print("history off")
 			rich_label.modulate.a = 0

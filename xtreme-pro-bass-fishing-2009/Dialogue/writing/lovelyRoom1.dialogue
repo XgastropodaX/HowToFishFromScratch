@@ -14,9 +14,9 @@ It makes no sound. But It would be cool if it yelled when I squeezed it.
 => END
 ~ goji
 
-This is a pretty cool little statue guy.
+This is a pretty cool little statue guy.[#sprite=Lovely2]
 
-Do you want to pick it up?
+Do you want to pick it up? [#sprite=Lovely1]
  - Yes [#next=goji_taken]
 	do GameManager.get_item("goji","item") 
 	=> goji_taken

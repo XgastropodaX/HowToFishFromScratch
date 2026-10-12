@@ -7,6 +7,8 @@ const TESTLOGUE = preload("uid://bu1ddu8stknkd")
 @onready var game_manager: Node = $"../.."
 @onready var held: CanvasLayer = $GridContainer/SubViewportContainer2/SubViewport2/Held
 
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.visible = false

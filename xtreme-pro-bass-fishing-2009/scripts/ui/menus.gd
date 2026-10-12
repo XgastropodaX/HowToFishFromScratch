@@ -1,7 +1,8 @@
 extends CanvasLayer
 
-@onready var item_label: RichTextLabel = $HUD/HUD/PanelContainer/Frame/ItemLabel
+
 @onready var inspect_item = ""
+@onready var item_label: RichTextLabel = $HUD/HUD/BackgroundUI/Frame/ItemLabel
 
 
 enum MenuState {
@@ -11,6 +12,8 @@ enum MenuState {
 	Bag,
 	Dialogue
 }
+
+
 
 #@onready var PlayerState = MenuState.Closed
 #var dialogue_running = false
