@@ -48,5 +48,12 @@ It Listens LIke Cube
 
 
 ~ fulltest
-Lovely: sup bitch [#balloon=full]
+Lovely: sup bitch [#balloon=full][#next=fulltest]
+hello [#cg=fadebetween][#image=cg_test]
+=> endplease
+
+~ endplease
+DIE [#balloon=talk][#next=endplease][#image=cg_test]
+please? 
+no
 => END

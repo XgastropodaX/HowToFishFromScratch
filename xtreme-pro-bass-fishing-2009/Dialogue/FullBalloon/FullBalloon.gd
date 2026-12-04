@@ -35,9 +35,13 @@ signal change_balloon
 @onready var audio_stream_player_2: AudioStreamPlayer = %AudioStreamPlayer2
 
 
+
+
+
 ##THE CG BACKGROUND
-@onready var cg: AnimatedSprite2D = $Balloon/CG
-@onready var cg_player: AnimationPlayer = $Balloon/CG/AnimationPlayer
+@onready var cg: AnimatedSprite2D = $Balloon/Control/CG
+@onready var cg2: AnimatedSprite2D = $Balloon/Control/CG2
+@onready var cg_player: AnimationPlayer = $Balloon/Control/CG/AnimationPlayer
 
 ## Temporary game states
 var temporary_game_states: Array = []
@@ -167,8 +171,7 @@ func apply_dialogue_line() -> void:
 		kill_dave_matthews.emit(dialogue_line.get_tag_value("kill"))
 	if not dialogue_line.get_tag_value("sprite") == "":
 		change_portrait.emit(dialogue_line.get_tag_value("sprite"))
-	if not dialogue_line.get_tag_value("balloon") == "":
-		change_balloon.emit(dialogue_line.get_tag_value("balloon"))
+
 		
 	match tr(dialogue_line.character):
 		"Fisher":
@@ -230,6 +233,27 @@ func apply_dialogue_line() -> void:
 ## Go to the next line
 func next(next_id: String) -> void:
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
+	if dialogue_line.has_tag("cg"):
+		match dialogue_line.get_tag_value("cg"): 
+			"fadein":
+				cg.animation = dialogue_line.get_tag_value("image")
+				$Balloon/Control/CG/AnimationPlayer.play("CG Fade In")
+			"fadeout":
+				if $Balloon/Control/CG.modulate == Color(1.0, 1.0, 1.0):
+					cg.animation = dialogue_line.get_tag_value("image")
+					$Balloon/Control/CG/AnimationPlayer.play_backwards("CG Fade In")
+				else:
+					cg2.animation = dialogue_line.get_tag_value("image")
+					$Balloon/Control/CG/AnimationPlayer.play_backwards("CG 2 Fade In")
+			"fadebetween":
+				if $Balloon/Control/CG.modulate == Color(1.0, 1.0, 1.0):
+					cg.animation = dialogue_line.get_tag_value("image")
+					$Balloon/Control/CG/AnimationPlayer.play("CG Fade Between")
+				else:
+					cg2.animation = dialogue_line.get_tag_value("image")
+					$Balloon/Control/CG/AnimationPlayer.play_backwards("CG Fade Between")
+	if not dialogue_line.get_tag_value("balloon") == "":
+		change_balloon.emit(dialogue_line.get_tag_value("balloon"), self, dialogue_line.get_tag_value("next"))
 
 
 func storeLine(character: String, text: String ):

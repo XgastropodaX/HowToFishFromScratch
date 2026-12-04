@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://7kmrwte2rrd5"]
 
 [ext_resource type="Script" uid="uid://cy4jbcnms4lp2" path="res://Dialogue/FullBalloon/FullBalloon.gd" id="1_45v5s"]
+[ext_resource type="Texture2D" uid="uid://cunjjrqing25m" path="res://assets/CGs/blackscreen.png" id="2_h6b0v"]
+[ext_resource type="Texture2D" uid="uid://dxruiudr854yf" path="res://assets/CGs/cgtest.png" id="2_lr3sp"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_q2alu"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_yuonj"]
 [ext_resource type="Texture2D" uid="uid://41rpyryb8bqn" path="res://assets/ui/darkfullui.png" id="4_56djn"]
@@ -64,6 +66,109 @@ MarginContainer/constants/margin_right = 30
 MarginContainer/constants/margin_top = 15
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_h6b0v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h6b0v")
+}],
+"loop": true,
+"name": &"blackscreen",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lr3sp")
+}],
+"loop": true,
+"name": &"cg_test",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_h6b0v"]
+resource_name = "CG 2 Fade In"
+
+[sub_resource type="Animation" id="Animation_acv1u"]
+resource_name = "CG Fade In Full"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CG2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bn04q"]
+resource_name = "CG Fade In"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_japjh"]
+resource_name = "CG Fade Between"
+
+[sub_resource type="Animation" id="Animation_p0m03"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CG2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bq0qe"]
+_data = {
+&"CG 2 Fade In": SubResource("Animation_h6b0v"),
+&"CG Fade Between": SubResource("Animation_acv1u"),
+&"CG Fade In": SubResource("Animation_bn04q"),
+&"CG Fade In Full": SubResource("Animation_japjh"),
+&"RESET": SubResource("Animation_p0m03")
+}
+
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -124,12 +229,37 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 13.0
 offset_top = 10.0
-offset_right = -16.0
+offset_right = -15.290039
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 theme = SubResource("Theme_qq3yp")
+
+[node name="Control" type="Control" parent="Balloon" unique_id=359642381]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CG" type="AnimatedSprite2D" parent="Balloon/Control" unique_id=1398578192]
+position = Vector2(566, 315)
+scale = Vector2(0.575, 0.575)
+sprite_frames = SubResource("SpriteFrames_h6b0v")
+animation = &"blackscreen"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/Control/CG" unique_id=2126421323]
+libraries/ = SubResource("AnimationLibrary_bq0qe")
+
+[node name="CG2" type="AnimatedSprite2D" parent="Balloon/Control" unique_id=1283508241]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(566, 315)
+scale = Vector2(0.575, 0.575)
+sprite_frames = SubResource("SpriteFrames_h6b0v")
+animation = &"cg_test"
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1011109179]
 layout_mode = 1
@@ -217,9 +347,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 5.0
+offset_left = -10.000002
+offset_top = -7.0
+offset_right = -5.0
+offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.025, 1.025)
 texture = ExtResource("4_56djn")
 expand_mode = 2
 

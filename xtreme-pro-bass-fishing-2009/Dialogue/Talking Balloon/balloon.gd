@@ -8,6 +8,7 @@ signal dialogue_change_signal
 signal exterior_change_signal
 signal kill_dave_matthews
 signal change_portrait
+signal change_balloon
 
 @onready var background: TextureRect = $Balloon/Background
 
@@ -221,6 +222,8 @@ func apply_dialogue_line() -> void:
 ## Go to the next line
 func next(next_id: String) -> void:
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
+	if not dialogue_line.get_tag_value("balloon") == "":
+		change_balloon.emit(dialogue_line.get_tag_value("balloon"), self)
 
 
 func storeLine(character: String, text: String ):

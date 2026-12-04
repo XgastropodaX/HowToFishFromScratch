@@ -79,15 +79,21 @@ func change_animation(change_animation):
 ################################################################################
 #Full Screen
 ################################################################################
-func change_balloon(change_balloon):
+func change_balloon(change_balloon, dave, line):
 	match change_balloon:
 		"full":
 			var SCRIPT = load("res://Dialogue/writing/lovelyRoom1.dialogue")
 			var BALLOON = load("res://Dialogue/FullBalloon/Fullballoon.tscn")
-			dialogue(BALLOON,SCRIPT,"fulltest",self)
-
+			dialogue(BALLOON,SCRIPT, line,self)
+			dave.queue_free()
+		"talk":
+			var SCRIPT = load("res://Dialogue/writing/lovelyRoom1.dialogue")
+			var BALLOON = load("res://Dialogue/Talking Balloon/balloon.tscn")
+			dialogue(BALLOON,SCRIPT, line,self)
+			dave.queue_free()
 		_:
 			print("nope...try again!")
+
 
 ################################################################################
 #FullCGChange
