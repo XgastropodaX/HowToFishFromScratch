@@ -42,6 +42,8 @@
 [sub_resource type="Theme" id="Theme_v8agd"]
 PanelContainer/styles/panel = SubResource("StyleBoxEmpty_6i5cd")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_n22r8"]
+
 [sub_resource type="ButtonGroup" id="ButtonGroup_r0cnx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2g15e"]
@@ -130,22 +132,12 @@ layout_mode = 2
 size_flags_horizontal = 0
 toggle_mode = true
 texture_normal = ExtResource("2_dkd7u")
+texture_hover = SubResource("ViewportTexture_n22r8")
 
 [node name="Settings" type="TextureButton" parent="HUD/HUD/BackgroundUI/Frame/MenuButtons/HBoxContainer" unique_id=549908872]
 layout_mode = 2
 size_flags_horizontal = 10
 texture_normal = ExtResource("3_ggtve")
-
-[node name="TextureButton" type="TextureButton" parent="HUD/HUD/BackgroundUI/Frame" unique_id=1909150814]
-layout_mode = 0
-offset_left = 892.99994
-offset_top = 384.0
-offset_right = 1326.0
-offset_bottom = 667.0
-scale = Vector2(0.595, 0.595)
-texture_normal = ExtResource("5_ipgyt")
-texture_pressed = ExtResource("6_21nk2")
-texture_hover = ExtResource("7_hi3ul")
 
 [node name="ItemLabel" type="RichTextLabel" parent="HUD/HUD/BackgroundUI/Frame" unique_id=306097832]
 layout_mode = 0
@@ -154,6 +146,23 @@ offset_top = 9.0
 offset_right = 286.0
 offset_bottom = 57.0
 theme_override_font_sizes/normal_font_size = 20
+
+[node name="InventoryButton" type="HBoxContainer" parent="HUD/HUD/BackgroundUI/Frame" unique_id=1483830036]
+layout_mode = 0
+offset_left = 885.0
+offset_top = 384.99997
+offset_right = 1318.0
+offset_bottom = 668.0
+scale = Vector2(0.605, 0.605)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/HUD/BackgroundUI/Frame/InventoryButton" unique_id=759702704]
+layout_mode = 2
+
+[node name="Inventory" type="TextureButton" parent="HUD/HUD/BackgroundUI/Frame/InventoryButton/VBoxContainer" unique_id=1909150814]
+layout_mode = 2
+texture_normal = ExtResource("5_ipgyt")
+texture_pressed = ExtResource("6_21nk2")
+texture_hover = ExtResource("7_hi3ul")
 
 [node name="TraversalItems" type="PanelContainer" parent="HUD/HUD" unique_id=819202447]
 custom_minimum_size = Vector2(80, 80)
@@ -246,10 +255,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -443.0
-offset_top = -240.0
-offset_right = 1048.0
-offset_bottom = 1764.0
+offset_left = -539.0
+offset_top = -238.0
+offset_right = 952.0
+offset_bottom = 1766.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.26, 0.26)
@@ -257,16 +266,17 @@ texture = ExtResource("34_jun4e")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="History/historyui" unique_id=1532917763]
 layout_mode = 0
-offset_left = 179.0
-offset_top = 123.0
-offset_right = 522.7126
-offset_bottom = 555.0
+offset_left = 85.00002
+offset_top = 129.0
+offset_right = 444.28146
+offset_bottom = 532.5928
 scale = Vector2(0.835, 0.835)
 bbcode_enabled = true
 
 [node name="Pause" type="CanvasLayer" parent="." unique_id=1305893923]
 process_mode = 3
 layer = 151
+visible = false
 
 [node name="Pause" type="Control" parent="Pause" unique_id=1717066149]
 layout_mode = 3
@@ -302,17 +312,25 @@ grow_vertical = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_q4u0l")
 
-[node name="Resume" type="TextureButton" parent="Pause/Pause" unique_id=301694821]
+[node name="Pause" type="HBoxContainer" parent="Pause/Pause" unique_id=464738762]
 layout_mode = 0
-offset_left = 320.0
-offset_top = 211.0
-offset_right = 800.0
-offset_bottom = 298.0
-scale = Vector2(0.5, 0.5)
+offset_left = 282.00003
+offset_top = 199.00002
+offset_right = 762.0
+offset_bottom = 559.0
+scale = Vector2(0.655, 0.66)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/Pause/Pause" unique_id=1243972912]
+layout_mode = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="Resume" type="TextureButton" parent="Pause/Pause/Pause/VBoxContainer" unique_id=301694821]
+layout_mode = 2
 texture_normal = ExtResource("4_4opmm")
 texture_hover = ExtResource("5_yic3s")
 
-[node name="Label" type="Label" parent="Pause/Pause/Resume" unique_id=1999862546]
+[node name="Label" type="Label" parent="Pause/Pause/Pause/VBoxContainer/Resume" unique_id=1999862546]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 10.0
@@ -321,16 +339,11 @@ offset_bottom = 79.0
 theme_override_font_sizes/font_size = 50
 text = "Resume"
 
-[node name="Save" type="TextureButton" parent="Pause/Pause" unique_id=73368757]
-layout_mode = 0
-offset_left = 319.0
-offset_top = 269.0
-offset_right = 799.0
-offset_bottom = 356.0
-scale = Vector2(0.5, 0.5)
+[node name="Save" type="TextureButton" parent="Pause/Pause/Pause/VBoxContainer" unique_id=73368757]
+layout_mode = 2
 texture_normal = ExtResource("4_4opmm")
 
-[node name="Label" type="Label" parent="Pause/Pause/Save" unique_id=856174496]
+[node name="Label" type="Label" parent="Pause/Pause/Pause/VBoxContainer/Save" unique_id=856174496]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 10.0
@@ -339,16 +352,11 @@ offset_bottom = 79.0
 theme_override_font_sizes/font_size = 50
 text = "Save"
 
-[node name="Load" type="TextureButton" parent="Pause/Pause" unique_id=1346198254]
-layout_mode = 0
-offset_left = 319.0
-offset_top = 331.0
-offset_right = 799.0
-offset_bottom = 418.0
-scale = Vector2(0.5, 0.5)
+[node name="Load" type="TextureButton" parent="Pause/Pause/Pause/VBoxContainer" unique_id=1346198254]
+layout_mode = 2
 texture_normal = ExtResource("4_4opmm")
 
-[node name="Label" type="Label" parent="Pause/Pause/Load" unique_id=875193923]
+[node name="Label" type="Label" parent="Pause/Pause/Pause/VBoxContainer/Load" unique_id=875193923]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 10.0
@@ -357,16 +365,11 @@ offset_bottom = 79.0
 theme_override_font_sizes/font_size = 50
 text = "Load"
 
-[node name="Quit" type="TextureButton" parent="Pause/Pause" unique_id=1010827081]
-layout_mode = 0
-offset_left = 320.0
-offset_top = 390.0
-offset_right = 800.0
-offset_bottom = 477.0
-scale = Vector2(0.5, 0.5)
+[node name="Quit" type="TextureButton" parent="Pause/Pause/Pause/VBoxContainer" unique_id=1010827081]
+layout_mode = 2
 texture_normal = ExtResource("4_4opmm")
 
-[node name="Label" type="Label" parent="Pause/Pause/Quit" unique_id=2014599507]
+[node name="Label" type="Label" parent="Pause/Pause/Pause/VBoxContainer/Quit" unique_id=2014599507]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 10.0
@@ -375,7 +378,8 @@ offset_bottom = 79.0
 theme_override_font_sizes/font_size = 50
 text = "Quit"
 
+[connection signal="pressed" from="HUD/HUD/BackgroundUI/Frame/MenuButtons/HBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="HUD/HUD/TraversalItems/VBoxContainer/HBoxContainer/Crowbar" to="HUD/HUD/TraversalItems" method="_on_crowbar_pressed"]
 [connection signal="pressed" from="HUD/HUD/TraversalItems/VBoxContainer/HBoxContainer/yoyo" to="HUD/HUD/TraversalItems" method="_on_yoyo_pressed"]
 [connection signal="pressed" from="HUD/HUD/TraversalItems/VBoxContainer/HBoxContainer/boltcutters" to="HUD/HUD/TraversalItems" method="_on_boltcutters_pressed"]
-[connection signal="pressed" from="Pause/Pause/Resume" to="Pause/Pause" method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause/Pause/Pause/VBoxContainer/Resume" to="Pause/Pause" method="_on_resume_pressed"]

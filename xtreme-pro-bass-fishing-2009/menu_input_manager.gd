@@ -7,7 +7,6 @@ class_name MenuInputManager
 
 var popup_menu_stack: Array
 
-
 var cur_default_button: NodePath
 var last_hovered_node: Control
 
@@ -51,6 +50,7 @@ func _enable_disable_menu(menu: Array[NodePath], enable: bool) -> void:
 					if last_hovered_node == node:
 						last_hovered_node = null
 				_enable_disable_menu([node.get_path()], enable)
+
 func open_menu(menu_node: Control, opener_button: Control = null) -> void:
 	var menu_resource = _find_menu_data(menu_node)
 	if not menu_resource:
@@ -62,6 +62,44 @@ func open_menu(menu_node: Control, opener_button: Control = null) -> void:
 	else:
 		_enable_disable_menu(base_menu.button_parents, false)
 		
+	var anim_player_node: AnimationPlayer = null if !menu_resource.anim_player else get_node(menu_resource.anim_player)
+	if anim_player_node and menu_resource.show_anim != "" and anim_player_node.has_animation(menu_resource.show_anim):
+		anim_player_node.play(menu_resource.show_anim)
+	get_node(menu_resource.menu_parent).visible = true
+	get_node(menu_resource.menu_parent).modulate.a = 1.0
+	
+	popup_menu_stack.append({
+		"config_resource": menu_resource,
+		"opener_button": opener_button
+	})
+	
+	cur_default_button = menu_resource.default_button
+	if last_control_type == ControlType.FocusInput:
+		get_node(cur_default_button).grab_focus()
+		
+func _input(event: InputEvent) -> void:
+		if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
+			if last_control_type != ControlType.FocusInput:
+				Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+				get_viewport().set_input_as_handled()
+				if last_hovered_node and is_instance_valid(last_hovered_node):
+					last_hovered_node.grab_focus()
+					last_hovered_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				elif cur_default_button:
+					get_node(cur_default_button).grab_focus()
+				last_control_type = ControlType.FocusInput
+			if Input.is_action_just_pressed("ui_cancel") and popup_menu_stack.size() > 0:
+				close_menu()
+		elif event is InputEventMouseMotion or event is InputEventMouseButton:
+			if last_control_type != ControlType.HoverInput:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				var focused = get_viewport().gui_get_focus_owner()
+				if focused:
+					focused.release_focus()
+				if last_hovered_node:
+					last_hovered_node.mouse_filter = Control.MOUSE_FILTER_STOP
+				last_control_type = ControlType.HoverInput
+
 func _find_menu_data(menu_node: Control) -> MenuConfigResource:
 	if get_node(base_menu.menu_parent) == menu_node:
 		return base_menu
@@ -70,3 +108,32 @@ func _find_menu_data(menu_node: Control) -> MenuConfigResource:
 		if get_node(data.menu_parent) == menu_node:
 			return data
 	return null
+
+func close_menu() -> void:
+	var menu_being_closed = popup_menu_stack.pop_back()
+	var closing_menu_resource: MenuConfigResource = menu_being_closed["config_resource"]
+	var closing_menu_opener_button: Control = menu_being_closed["opener_button"]
+	
+	_enable_disable_menu(closing_menu_resource.button_parents, false)
+	
+	var anim_player_node: AnimationPlayer = null if !closing_menu_resource.anim_player else get_node(closing_menu_resource.anim_player)
+	if anim_player_node and closing_menu_resource.hide_anim != "" and anim_player_node.has_animation(closing_menu_resource.hide_anim):
+		anim_player_node.play(closing_menu_resource.hide_anim)
+	else:
+		get_node(closing_menu_resource.menu_parent).visible = false
+	
+	var current_config: MenuConfigResource
+	if popup_menu_stack.size() > 0:
+		current_config = popup_menu_stack.back()["config_resource"]
+	else:
+		current_config = base_menu
+	_enable_disable_menu(current_config.button_parents, true)
+	
+	cur_default_button = current_config.default_button
+	last_hovered_node = null
+	if last_control_type == ControlType.FocusInput:
+		if closing_menu_opener_button:
+			closing_menu_opener_button.grab_focus()
+		elif cur_default_button:
+			get_node(cur_default_button).grab_focus()
+		

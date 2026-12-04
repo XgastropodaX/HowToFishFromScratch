@@ -46,3 +46,7 @@ func _process(delta: float) -> void:
 #func _on_button_pressed() -> void:
 	#held.spawn_spatial()
 	
+
+
+func _on_settings_pressed() -> void:
+	$MenuInputManager.open_menu($Pause/Pause/Pause, $HUD/HUD/BackgroundUI/Frame/MenuButtons/HBoxContainer/Settings )

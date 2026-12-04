@@ -4,4 +4,3 @@
 
 [node name="MenuInputManager" type="Node" unique_id=1457286992]
 script = ExtResource("1_yh6l8")
-popup_menus = null
