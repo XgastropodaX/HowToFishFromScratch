@@ -1,7 +1,7 @@
 extends Node3D
 
-@onready var player: CharacterBody3D = $"../Player"
 
+@onready var player: CharacterBody3D = $"../../GameManager/Player"
 
 
 # Called when the node enters the scene tree for the first time.

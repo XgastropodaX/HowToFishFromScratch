@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://j4dloejw85ds" path="res://meshes/Nighttable.glb" id="8_5jd1l"]
 [ext_resource type="ArrayMesh" uid="uid://dqdvrs6cce2xh" path="res://lilgoji.tres" id="8_soloe"]
 [ext_resource type="PackedScene" uid="uid://wchuip8v5dhg" path="res://systems/gibble.tscn" id="9_i7krl"]
+[ext_resource type="Texture2D" uid="uid://bymjit2ofm414" path="res://assets/decals/decaltest.png" id="12_qoo6v"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc6ru"]
 size = Vector3(3.802246, 2.105713, 5.4366455)
@@ -90,6 +91,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, -1.961
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, -2.58035)
 
 [node name="Blockades" type="Node3D" parent="." unique_id=439952198]
+
+[node name="Decal" type="Decal" parent="." unique_id=1890716628]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7.1566935, 2.6604567, 4.971337)
+texture_albedo = ExtResource("12_qoo6v")
 
 [connection signal="input_event" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_input_event"]
 [connection signal="mouse_entered" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_mouse_entered"]
