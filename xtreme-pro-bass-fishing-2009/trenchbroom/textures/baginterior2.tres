@@ -1,8 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://doqvj8gosajni"]
-
-[ext_resource type="Texture2D" uid="uid://cc65f66sikk0d" path="res://trenchbroom/textures/baginterior2.png" id="1_30odu"]
-
-[resource]
-albedo_texture = ExtResource("1_30odu")
-metallic_specular = 0.0
-texture_filter = 2

@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://1yhhve6pvshr"]
-
-[ext_resource type="Script" uid="uid://waxquq8kc3fb" path="res://menu_input_manager.gd" id="1_yh6l8"]
-
-[node name="MenuInputManager" type="Node" unique_id=1457286992]
-script = ExtResource("1_yh6l8")
