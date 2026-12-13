@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://cusvlf5f1thoh"]
+
+[ext_resource type="Script" uid="uid://cejfx1ianp2vm" path="res://scripts/bagscript.gd" id="1_ho8i8"]
+[ext_resource type="Texture2D" uid="uid://c7vkfwbc0nwmd" path="res://assets/ui/handtest.png" id="2_ormsd"]
+[ext_resource type="Script" uid="uid://b67c6ucj1dwco" path="res://main.gd" id="3_ho8i8"]
+[ext_resource type="PackedScene" uid="uid://dkkb67cgp7fpg" path="res://player/baghead.tscn" id="5_a8ig1"]
+[ext_resource type="PackedScene" uid="uid://bicbx37vqyqf4" path="res://HUD/bag_map.tscn" id="5_qjyhv"]
+[ext_resource type="Script" uid="uid://dkt7kjur5tjti" path="res://scripts/senses.gd" id="8_ormsd"]
+[ext_resource type="Script" uid="uid://yndsexnxuy5f" path="res://scripts/ui/held_item.gd" id="9_ho8i8"]
+
+[node name="Inventory" type="CanvasLayer" unique_id=1083433282]
+layer = 1000
+
+[node name="Bag" type="Control" parent="." unique_id=279997884]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ho8i8")
+
+[node name="ColorRect" type="ColorRect" parent="Bag" unique_id=720603285]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 1054.0
+offset_bottom = 621.0
+mouse_filter = 2
+color = Color(7.3700214e-08, 0.114559196, 0.062176242, 0.36078432)
+
+[node name="TextureRect" type="TextureRect" parent="Bag" unique_id=449818647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 609.0
+offset_top = 360.0
+offset_right = 609.0
+offset_bottom = 552.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+mouse_filter = 2
+texture = ExtResource("2_ormsd")
+
+[node name="GridContainer" type="GridContainer" parent="Bag" unique_id=1992624039]
+layout_mode = 1
+offset_right = 891.0
+offset_bottom = 652.0
+columns = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Bag/GridContainer" unique_id=1285259893]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="Bag/GridContainer/SubViewportContainer" unique_id=2109033612]
+handle_input_locally = false
+audio_listener_enable_3d = true
+physics_object_picking = true
+physics_object_picking_sort = true
+physics_object_picking_first_only = true
+size = Vector2i(545, 652)
+render_target_update_mode = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Bag/GridContainer/SubViewportContainer/SubViewport" unique_id=658943313]
+
+[node name="world" type="Node3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=1454898785]
+process_mode = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.875368, 0, 0)
+script = ExtResource("3_ho8i8")
+
+[node name="boxes" type="Node3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world" unique_id=2111125323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.531912, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world" unique_id=1562566180]
+transform = Transform3D(1, 0, 0, 0, -0.68194723, 0.7314014, 0, -0.7314014, -0.68194723, -6.6797314, -12.816972, 2.6246598)
+
+[node name="Head" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer/world" unique_id=889747555 instance=ExtResource("5_a8ig1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.519323, 4.6451473)
+
+[node name="spawnmarker" type="Marker3D" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=1227626141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.709105, -10.917953, 0)
+
+[node name="BagMap" parent="Bag/GridContainer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=1231712600 instance=ExtResource("5_qjyhv")]
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -31.015215, -16.231255, -3.4133952)
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="Bag/GridContainer" unique_id=1465085741]
+layout_mode = 2
+
+[node name="SubViewport2" type="SubViewport" parent="Bag/GridContainer/SubViewportContainer2" unique_id=883046224]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(342, 642)
+render_target_update_mode = 0
+
+[node name="Held" type="CanvasLayer" parent="Bag/GridContainer/SubViewportContainer2/SubViewport2" unique_id=1988894530]
+script = ExtResource("9_ho8i8")
+
+[node name="Held" type="Node3D" parent="Bag/GridContainer/SubViewportContainer2/SubViewport2/Held" unique_id=57111950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.217087, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Bag/GridContainer/SubViewportContainer2/SubViewport2/Held/Held" unique_id=1709360069]
+transform = Transform3D(1, 0, 0, 0, 0.96675205, 0.25571576, 0, -0.25571576, 0.96675205, 0, -13.630053, 4.431341)
+current = true
+
+[node name="CameraMarker" type="Marker3D" parent="Bag/GridContainer/SubViewportContainer2/SubViewport2/Held/Held/Camera3D" unique_id=682848575]
+transform = Transform3D(-2.149845, 0, -9.780081e-07, -4.8060606e-08, 12.520519, 2.8607185, 1.8169658e-07, 3.3118048, -10.815157, -0.060352325, -1.0573769, -5.987561)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Bag/GridContainer/SubViewportContainer2/SubViewport2/Held/Held" unique_id=943756769]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, -15.388062, 0)
+shadow_enabled = true
+
+[node name="Buttons" type="CanvasLayer" parent="Bag" unique_id=711583662]
+layer = 1000
+
+[node name="Senses" type="Control" parent="Bag/Buttons" unique_id=142763115]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_ormsd")
+
+[node name="PanelContainer" type="PanelContainer" parent="Bag/Buttons/Senses" unique_id=1867275125]
+layout_mode = 0
+offset_left = 909.0
+offset_top = 255.0
+offset_right = 1122.0
+offset_bottom = 295.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Bag/Buttons/Senses/PanelContainer" unique_id=1102492145]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Bag/Buttons/Senses/PanelContainer/VBoxContainer" unique_id=207665888]
+layout_mode = 2
+
+[node name="Taste" type="Button" parent="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer" unique_id=866337099]
+process_mode = 3
+layout_mode = 2
+button_mask = 7
+text = "taste"
+
+[node name="Smell" type="Button" parent="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1115640402]
+process_mode = 3
+layout_mode = 2
+button_mask = 7
+text = "smell"
+
+[node name="Touch" type="Button" parent="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer" unique_id=757488545]
+process_mode = 3
+layout_mode = 2
+button_mask = 7
+text = "touch"
+
+[node name="Listen" type="Button" parent="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer" unique_id=676889957]
+process_mode = 3
+layout_mode = 2
+button_mask = 7
+text = "listen"
+
+[connection signal="gui_input" from="Bag/GridContainer/SubViewportContainer" to="Bag/GridContainer/SubViewportContainer" method="_on_gui_input"]
+[connection signal="gui_input" from="Bag/GridContainer/SubViewportContainer2" to="Bag/GridContainer/SubViewportContainer2" method="_on_gui_input"]
+[connection signal="pressed" from="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer/Taste" to="Bag/Buttons/Senses" method="_on_taste_pressed"]
+[connection signal="pressed" from="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer/Smell" to="Bag/Buttons/Senses" method="_on_smell_pressed"]
+[connection signal="pressed" from="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer/Touch" to="Bag/Buttons/Senses" method="_on_touch_pressed"]
+[connection signal="pressed" from="Bag/Buttons/Senses/PanelContainer/VBoxContainer/HBoxContainer/Listen" to="Bag/Buttons/Senses" method="_on_listen_pressed"]

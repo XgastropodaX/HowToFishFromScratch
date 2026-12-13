@@ -1,0 +1,29 @@
+extends Node3D
+
+var pressed := false
+var rightPressed := false
+var scaleMod := 0.005
+var moveSpeed := 0.1
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("mouse_up"):
+		$MeshInstance3D.scale += Vector3.ONE*scaleMod
+	if event.is_action_pressed("mouse_down"):
+		$MeshInstance3D.scale -= Vector3.ONE*scaleMod
+	
+	if pressed and event is InputEventMouseMotion:
+		rotation.x += event.relative.y*0.005
+		$MeshInstance3D.rotation.y += event.relative.x*0.005
+
+
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("rclick"):
+		rightPressed = true
+	if Input.is_action_just_released("rclick"):
+		rightPressed = false
+
+	if Input.is_action_just_pressed("click"):
+		pressed = true
+	if Input.is_action_just_released("click"):
+		pressed = false

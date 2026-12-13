@@ -1,0 +1,23 @@
+~ start
+
+[wave amp=50.0 freq=5.0 connected=1]test test hahah[/wave]
+
+hello?
+
+Lovely: CQ! CQ! Hello there dear listeners, this is some dialogue.
+Z-tra: here are some choices...if you want them...
+- First one
+	Fisher: You pick the first one. Also I got kicked out of my own video game.
+- Second one
+	Fisher: You picked the second one.
+- Start again => start
+- End the conversation => END
+Jackson Breman: For more information see the online documentation.
+=> END
+
+
+~ cutTest
+Cutscenes now work in the game.
+
+Fisher: LETS FUCKING GO.
+=> END

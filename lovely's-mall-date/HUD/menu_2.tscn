@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://k6a7btekphwu"]
+
+[ext_resource type="Texture2D" uid="uid://bvgd1nmbsk6f0" path="res://assets/ui/uiframe.png" id="1_ajhhe"]
+[ext_resource type="Script" uid="uid://cgy6sgyrkulax" path="res://HUD/newuitest.gd" id="1_uwd7w"]
+[ext_resource type="Script" uid="uid://waxquq8kc3fb" path="res://menu_input_manager.gd" id="2_6xcp5"]
+[ext_resource type="Script" uid="uid://c7qxxqebyecdv" path="res://menuconfig.gd" id="2_pwun2"]
+
+[sub_resource type="Resource" id="Resource_uwd7w"]
+script = ExtResource("2_pwun2")
+menu_parent = NodePath("../VBoxContainer")
+default_button = NodePath("../VBoxContainer/HBoxContainer/Test")
+button_parents = Array[NodePath]([NodePath("../VBoxContainer/HBoxContainer"), NodePath("../VBoxContainer2/HBoxContainer")])
+anim_player = NodePath("../../Submenu/submenutest")
+show_anim = "slide"
+metadata/_custom_type_script = "uid://c7qxxqebyecdv"
+
+[sub_resource type="Resource" id="Resource_lmy5s"]
+script = ExtResource("2_pwun2")
+menu_parent = NodePath("../../Submenu")
+default_button = NodePath("../../Submenu/Submenu/youdidit")
+button_parents = Array[NodePath]([NodePath("../../Submenu/Submenu")])
+metadata/_custom_type_script = "uid://c7qxxqebyecdv"
+
+[sub_resource type="Animation" id="Animation_lmy5s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-87, 174)]
+}
+
+[sub_resource type="Animation" id="Animation_1dvl5"]
+resource_name = "new_animation"
+
+[sub_resource type="Animation" id="Animation_uwd7w"]
+resource_name = "slide"
+length = 0.6333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-87, 174), Vector2(195, 174)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lmy5s"]
+_data = {
+&"RESET": SubResource("Animation_lmy5s"),
+&"new_animation": SubResource("Animation_1dvl5"),
+&"slide": SubResource("Animation_uwd7w")
+}
+
+[node name="Menu2" type="CanvasLayer" unique_id=862873657]
+
+[node name="UI" type="Control" parent="." unique_id=1197582344]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uwd7w")
+
+[node name="MenuInputManager" type="Node" parent="UI" unique_id=1416551953]
+script = ExtResource("2_6xcp5")
+base_menu = SubResource("Resource_uwd7w")
+popup_menus = Array[ExtResource("2_pwun2")]([SubResource("Resource_lmy5s")])
+metadata/_custom_type_script = "uid://waxquq8kc3fb"
+
+[node name="PanelContainer" type="PanelContainer" parent="UI" unique_id=338921458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/PanelContainer" unique_id=1361646280]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_ajhhe")
+expand_mode = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI" unique_id=921657946]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 208.0
+offset_right = 397.0
+offset_bottom = 239.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/VBoxContainer2" unique_id=1674224054]
+layout_mode = 2
+
+[node name="Nope" type="Button" parent="UI/VBoxContainer2/HBoxContainer" unique_id=377029868]
+layout_mode = 2
+text = "Haha"
+
+[node name="menutest" type="AnimationPlayer" parent="UI/VBoxContainer2" unique_id=856905859]
+root_node = NodePath("../../VBoxContainer2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=547705831]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 173.0
+offset_right = 166.0
+offset_bottom = 204.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=2134423898]
+layout_mode = 2
+
+[node name="Test" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=550123512]
+layout_mode = 2
+text = "Test"
+
+[node name="menutest" type="AnimationPlayer" parent="UI/VBoxContainer" unique_id=1733889982]
+
+[node name="Submenu" type="VBoxContainer" parent="." unique_id=1463369185]
+offset_left = -87.0
+offset_top = 174.0
+offset_right = -6.0
+offset_bottom = 214.0
+
+[node name="Submenu" type="HBoxContainer" parent="Submenu" unique_id=1348221397]
+layout_mode = 2
+
+[node name="youdidit" type="Button" parent="Submenu/Submenu" unique_id=797540399]
+layout_mode = 2
+text = "You did it"
+
+[node name="submenutest" type="AnimationPlayer" parent="Submenu" unique_id=1981360601]
+libraries/ = SubResource("AnimationLibrary_lmy5s")
+
+[connection signal="pressed" from="UI/VBoxContainer2/HBoxContainer/Nope" to="UI" method="_on_nope_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/Test" to="UI" method="_on_test_pressed"]
+[connection signal="pressed" from="Submenu/Submenu/youdidit" to="UI" method="_on_youdidit_pressed"]

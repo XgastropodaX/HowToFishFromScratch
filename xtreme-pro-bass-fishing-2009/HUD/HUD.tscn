@@ -24,15 +24,15 @@ mouse_filter = 2
 script = ExtResource("1_aa5tu")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1719323649]
-clip_contents = true
 custom_minimum_size = Vector2(400, 0)
-layout_direction = 4
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+layout_direction = 4
 mouse_filter = 2
 theme = SubResource("Theme_t1yhm")
 

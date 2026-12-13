@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://b6aihlqbp6fuo"]
+
+[ext_resource type="PackedScene" uid="uid://cg1orqq13i5tg" path="res://gamemanager/game_manager.tscn" id="1_fo4em"]
+[ext_resource type="PackedScene" uid="uid://c8xulrl7uge1t" path="res://player/player.tscn" id="2_xxrkp"]
+[ext_resource type="PackedScene" uid="uid://micgqgikyxmq" path="res://trenchbroom/testbroom.tscn" id="3_0cbvj"]
+[ext_resource type="PackedScene" uid="uid://bxyhoca7c8hau" path="res://HUD/menus.tscn" id="3_xxrkp"]
+[ext_resource type="PackedScene" uid="uid://cusvlf5f1thoh" path="res://inventory.tscn" id="4_0cbvj"]
+[ext_resource type="PackedScene" uid="uid://ciwprio80q7ir" path="res://systems/boards.tscn" id="5_pyiax"]
+[ext_resource type="PackedScene" uid="uid://c5kvn4s5k34a5" path="res://meshes/LowPolybed.glb" id="6_0cbvj"]
+[ext_resource type="Script" uid="uid://dj86lup4tx745" path="res://meshes/propinteract3.tscn.gd" id="7_nc6ru"]
+[ext_resource type="PackedScene" uid="uid://j4dloejw85ds" path="res://meshes/Nighttable.glb" id="8_5jd1l"]
+[ext_resource type="ArrayMesh" uid="uid://dqdvrs6cce2xh" path="res://lilgoji.tres" id="8_soloe"]
+[ext_resource type="PackedScene" uid="uid://wchuip8v5dhg" path="res://systems/gibble.tscn" id="9_i7krl"]
+[ext_resource type="Texture2D" uid="uid://bymjit2ofm414" path="res://assets/decals/decaltest.png" id="12_qoo6v"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nc6ru"]
+size = Vector3(3.802246, 2.105713, 5.4366455)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7krl"]
+size = Vector3(1, 2.1464844, 2.9355469)
+
+[node name="NewLevelTest" type="Node3D" unique_id=1282608532]
+
+[node name="GameManager" parent="." unique_id=1159081308 instance=ExtResource("1_fo4em")]
+
+[node name="Player" parent="GameManager" unique_id=536236575 instance=ExtResource("2_xxrkp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.6608095, 2.0920439, 2.7624326)
+
+[node name="Inventory" parent="GameManager" unique_id=1083433282 instance=ExtResource("4_0cbvj")]
+
+[node name="Menus" parent="GameManager" unique_id=273361858 instance=ExtResource("3_xxrkp")]
+
+[node name="Boards" parent="GameManager" unique_id=207167512 instance=ExtResource("5_pyiax")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2653675, 2.1879952, 0.53717184)
+
+[node name="Testbroom" parent="." unique_id=917482156 instance=ExtResource("3_0cbvj")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1123210869]
+
+[node name="LowPolybed" parent="Interactables" unique_id=604467790 instance=ExtResource("6_0cbvj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9554744, 1.1920929e-07, 1.9102826)
+
+[node name="Collision" type="Area3D" parent="Interactables/LowPolybed" unique_id=2011265786]
+script = ExtResource("7_nc6ru")
+metadata/Dialogue = "start"
+metadata/Click_Distance = 10
+metadata/Script = "res://Dialogue/writing/test.dialogue"
+metadata/Name = "My Unmade Bed"
+metadata/Balloon = "res://Dialogue/Talking Balloon/balloon.tscn"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/LowPolybed/Collision" unique_id=67663361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09008896, 0.55285645, 0.024964333)
+shape = SubResource("BoxShape3D_nc6ru")
+
+[node name="Godzilla_O" type="Node3D" parent="Interactables" unique_id=936361811]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.494469, 0.3543129, 5.4026494)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactables/Godzilla_O" unique_id=216802174]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0.017463684, 0.49666476, 1.0621595)
+mesh = ExtResource("8_soloe")
+
+[node name="Collision" type="Area3D" parent="Interactables/Godzilla_O" unique_id=280096323]
+script = ExtResource("7_nc6ru")
+metadata/Dialogue = "goji"
+metadata/Click_Distance = 50
+metadata/Script = "res://Dialogue/writing/lovelyRoom1.dialogue"
+metadata/Name = "goji"
+metadata/Balloon = "res://Dialogue/Talking Balloon/balloon.tscn"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Godzilla_O/Collision" unique_id=1663964681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5732422, 0.9677725)
+shape = SubResource("BoxShape3D_i7krl")
+
+[node name="lights" type="Node3D" parent="." unique_id=1700499967]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="lights" unique_id=1398826186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9511573, 2.1525774, 4.902074)
+light_color = Color(1, 0.8, 0, 1)
+
+[node name="Nighttable" parent="." unique_id=1018333882 instance=ExtResource("8_5jd1l")]
+transform = Transform3D(-1.7, 0, -1.4861872e-07, 0, 1.7, 0, 1.4861872e-07, 0, -1.7, 4.3464785, 0.009122759, 4.283062)
+
+[node name="gibble" parent="." unique_id=19478470 instance=ExtResource("9_i7krl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, 2.7234936)
+
+[node name="gibble2" parent="." unique_id=1761488857 instance=ExtResource("9_i7krl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, -1.9617882)
+
+[node name="GibbleZone" type="Node3D" parent="." unique_id=10434479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, -2.58035)
+
+[node name="Blockades" type="Node3D" parent="." unique_id=439952198]
+
+[node name="Decal" type="Decal" parent="." unique_id=1890716628]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7.1566935, 2.6604567, 4.971337)
+texture_albedo = ExtResource("12_qoo6v")
+
+[connection signal="input_event" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interactables/Godzilla_O/Collision" to="Interactables/Godzilla_O/Collision" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interactables/Godzilla_O/Collision" to="Interactables/Godzilla_O/Collision" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interactables/Godzilla_O/Collision" to="Interactables/Godzilla_O/Collision" method="_on_mouse_exited"]
+
+[editable path="Interactables/LowPolybed"]

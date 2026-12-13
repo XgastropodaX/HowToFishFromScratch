@@ -72,7 +72,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_h6b0v")
 }],
-"loop": true,
+"loop": 1,
 "name": &"blackscreen",
 "speed": 5.0
 }, {
@@ -80,7 +80,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_lr3sp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"cg_test",
 "speed": 5.0
 }]

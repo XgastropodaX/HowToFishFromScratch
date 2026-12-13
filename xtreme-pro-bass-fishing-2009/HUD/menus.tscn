@@ -58,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("26_phf4w")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Lovely1",
 "speed": 2.0
 }, {
@@ -72,7 +72,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("29_1y6fh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Lovely2",
 "speed": 2.0
 }]
@@ -93,13 +93,13 @@ mouse_filter = 2
 
 [node name="BackgroundUI" type="PanelContainer" parent="HUD/HUD" unique_id=1295421440]
 clip_contents = true
-layout_direction = 4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+layout_direction = 4
 mouse_filter = 2
 theme = SubResource("Theme_v8agd")
 

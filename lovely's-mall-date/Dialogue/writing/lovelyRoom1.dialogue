@@ -1,0 +1,59 @@
+~ goji_taste
+It Tastes like plastic I think.
+=> END
+~ goji_smell
+smells plasticy and kind of burnt. Wherever I picked this up must have experienced a fire. Sad.
+=> END
+~ goji_touch
+The spikes on his back look sharp, but are actually super bendy.
+=> END
+~ goji_listen
+It makes no sound. But It would be cool if it yelled when I squeezed it. 
+
+
+=> END
+~ goji
+
+This is a pretty cool little statue guy.[#sprite=Lovely2]
+
+Do you want to pick it up? [#sprite=Lovely1]
+ - Yes [#next=goji_taken]
+	do GameManager.get_item("goji","item") 
+	=> goji_taken
+ - No [#next=goji_taken]
+	do GameManager.get_item("goji","item")
+	=> goji_taken
+ - I fucking hate it here I'm going to leave...[#next=fulltest]
+	=> fulltest
+=> END
+
+~ goji_taken
+YOU GOT THE GOJI! Put that away quickly before someone sees it and gets jealous![#next=goji_taken][#kill=../Interactables/Godzilla_O]
+
+=> END
+
+
+~ cube_taste
+It Tastes like cube
+=> END
+~ cube_smell
+It Smells like cube.
+=> END
+~ cube_touch
+It Touches Like Cube
+=> END
+~ cube_listen
+It Listens LIke Cube
+=> END
+
+
+~ fulltest
+Lovely: sup bitch [#balloon=full][#next=fulltest]
+hello [#cg=fadebetween][#image=cg_test]
+=> endplease
+
+~ endplease
+DIE [#balloon=talk][#next=endplease][#image=cg_test]
+please? 
+no
+=> END
