@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://dnctwmmjfqhft"]
 
-[ext_resource type="PackedScene" uid="uid://cg1orqq13i5tg" path="res://gamemanager/game_manager.tscn" id="1_hcsnf"]
-[ext_resource type="PackedScene" uid="uid://c8xulrl7uge1t" path="res://player/player.tscn" id="2_0mod2"]
-[ext_resource type="PackedScene" uid="uid://cusvlf5f1thoh" path="res://inventory.tscn" id="3_2m5ju"]
-[ext_resource type="PackedScene" uid="uid://bxyhoca7c8hau" path="res://HUD/menus.tscn" id="4_7r41u"]
-[ext_resource type="PackedScene" uid="uid://ciwprio80q7ir" path="res://systems/boards.tscn" id="5_mgbt1"]
-[ext_resource type="PackedScene" uid="uid://micgqgikyxmq" path="res://trenchbroom/testbroom.tscn" id="6_y6ns4"]
-[ext_resource type="PackedScene" uid="uid://c5kvn4s5k34a5" path="res://meshes/LowPolybed.glb" id="7_ss0b3"]
-[ext_resource type="Script" uid="uid://dj86lup4tx745" path="res://meshes/propinteract3.tscn.gd" id="8_jcnbj"]
-[ext_resource type="ArrayMesh" uid="uid://dqdvrs6cce2xh" path="res://lilgoji.tres" id="9_ub5w0"]
-[ext_resource type="PackedScene" uid="uid://j4dloejw85ds" path="res://meshes/Nighttable.glb" id="10_wujna"]
-[ext_resource type="PackedScene" uid="uid://wchuip8v5dhg" path="res://systems/gibble.tscn" id="11_02yj1"]
-[ext_resource type="Texture2D" uid="uid://bymjit2ofm414" path="res://assets/decals/decaltest.png" id="12_k3u8v"]
+[ext_resource type="PackedScene" uid="uid://cg1orqq13i5tg" path="res://gamemanager/game_manager.tscn" id="1_vfrhp"]
+[ext_resource type="PackedScene" uid="uid://c8xulrl7uge1t" path="res://player/player.tscn" id="2_rul1x"]
+[ext_resource type="PackedScene" uid="uid://cusvlf5f1thoh" path="res://inventory.tscn" id="3_mp2lq"]
+[ext_resource type="PackedScene" uid="uid://bxyhoca7c8hau" path="res://HUD/menus.tscn" id="4_hnmt3"]
+[ext_resource type="PackedScene" uid="uid://micgqgikyxmq" path="res://levels/testbroom.tscn" id="5_kha4n"]
+[ext_resource type="PackedScene" uid="uid://c5kvn4s5k34a5" path="res://meshes/LowPolybed.glb" id="9_hkifn"]
+[ext_resource type="Script" uid="uid://dj86lup4tx745" path="res://meshes/propinteract3.tscn.gd" id="10_1v3jl"]
+[ext_resource type="ArrayMesh" uid="uid://dqdvrs6cce2xh" path="res://lilgoji.tres" id="11_fxc45"]
+[ext_resource type="PackedScene" uid="uid://ciwprio80q7ir" path="res://systems/boards.tscn" id="12_kgiu0"]
+[ext_resource type="PackedScene" uid="uid://j4dloejw85ds" path="res://meshes/Nighttable.glb" id="13_bf7rr"]
+[ext_resource type="PackedScene" uid="uid://wo22cvwxw2u4" path="res://meshes/metalshelf.glb" id="13_ienkx"]
+[ext_resource type="PackedScene" uid="uid://wchuip8v5dhg" path="res://systems/gibble.tscn" id="14_32wrf"]
+[ext_resource type="Texture2D" uid="uid://bymjit2ofm414" path="res://assets/decals/decaltest.png" id="15_0drri"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc6ru"]
 size = Vector3(3.802246, 2.105713, 5.4366455)
@@ -21,25 +22,25 @@ size = Vector3(1, 2.1464844, 2.9355469)
 
 [node name="NewLevelTest" type="Node3D" unique_id=1282608532]
 
-[node name="GameManager" parent="." unique_id=1159081308 instance=ExtResource("1_hcsnf")]
+[node name="GameManager" parent="." unique_id=1159081308 instance=ExtResource("1_vfrhp")]
 
-[node name="Player" parent="GameManager" unique_id=536236575 instance=ExtResource("2_0mod2")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 2.0876396, 2.5094042, -13.139143)
+[node name="Player" parent="GameManager" unique_id=536236575 instance=ExtResource("2_rul1x")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.824128, 2.5094042, 2.727831)
 
-[node name="Inventory" parent="GameManager" unique_id=1083433282 instance=ExtResource("3_2m5ju")]
+[node name="Inventory" parent="GameManager" unique_id=1083433282 instance=ExtResource("3_mp2lq")]
 
-[node name="Menus" parent="GameManager" unique_id=273361858 instance=ExtResource("4_7r41u")]
+[node name="Menus" parent="GameManager" unique_id=273361858 instance=ExtResource("4_hnmt3")]
 
-[node name="Testbroom" parent="." unique_id=917482156 instance=ExtResource("6_y6ns4")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+[node name="testbroom" parent="." unique_id=917482156 instance=ExtResource("5_kha4n")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.10395527, -0.09505272, -0.18685627)
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1123210869]
 
-[node name="LowPolybed" parent="Interactables" unique_id=604467790 instance=ExtResource("7_ss0b3")]
+[node name="LowPolybed" parent="Interactables" unique_id=604467790 instance=ExtResource("9_hkifn")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.001628, 6.8449993, 4.3648076)
 
 [node name="Collision" type="Area3D" parent="Interactables/LowPolybed" unique_id=2011265786]
-script = ExtResource("8_jcnbj")
+script = ExtResource("10_1v3jl")
 metadata/Dialogue = "start"
 metadata/Click_Distance = 10
 metadata/Script = "res://Dialogue/writing/test.dialogue"
@@ -51,14 +52,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09008896, 0.55285645, 0.024
 shape = SubResource("BoxShape3D_nc6ru")
 
 [node name="Godzilla_O" type="Node3D" parent="Interactables" unique_id=936361811]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.494469, 0.3543129, 5.4026494)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.3428025, 0.3543129, 3.9430075)
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interactables/Godzilla_O" unique_id=216802174]
 transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0.017463684, 0.49666476, 1.0621595)
-mesh = ExtResource("9_ub5w0")
+mesh = ExtResource("11_fxc45")
 
 [node name="Collision" type="Area3D" parent="Interactables/Godzilla_O" unique_id=280096323]
-script = ExtResource("8_jcnbj")
+script = ExtResource("10_1v3jl")
 metadata/Dialogue = "goji"
 metadata/Click_Distance = 50
 metadata/Script = "res://Dialogue/writing/lovelyRoom1.dialogue"
@@ -69,7 +71,7 @@ metadata/Balloon = "res://Dialogue/Talking Balloon/balloon.tscn"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5732422, 0.9677725)
 shape = SubResource("BoxShape3D_i7krl")
 
-[node name="Boards" parent="Interactables" unique_id=207167512 instance=ExtResource("5_mgbt1")]
+[node name="Boards" parent="Interactables" unique_id=207167512 instance=ExtResource("12_kgiu0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2653675, 2.1879952, 0.53717184)
 visible = false
 
@@ -79,59 +81,71 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9511573, 2.1525774, 4.902074)
 light_color = Color(1, 0.8, 0, 1)
 
-[node name="Nighttable" parent="." unique_id=1018333882 instance=ExtResource("10_wujna")]
-transform = Transform3D(-1.7, 0, -1.4861872e-07, 0, 1.7, 0, 1.4861872e-07, 0, -1.7, 4.3464785, 0.009122759, 4.283062)
+[node name="Nighttable" parent="." unique_id=1018333882 instance=ExtResource("13_bf7rr")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, -7.2159495, 6.933463, 1.9131941)
 
 [node name="GibbleZone" type="Node3D" parent="." unique_id=10434479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6411915, 2.0051494, -2.58035)
+visible = false
 
-[node name="1,5" parent="GibbleZone" unique_id=275066965 instance=ExtResource("11_02yj1")]
+[node name="1,5" parent="GibbleZone" unique_id=275066965 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7333717, 5.5748444, -4.6838403)
 
-[node name="1,6" parent="GibbleZone" unique_id=1061010002 instance=ExtResource("11_02yj1")]
+[node name="1,6" parent="GibbleZone" unique_id=1061010002 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7569175, 7.7480664, -1.3585892)
 
 [node name="floor1" type="Node3D" parent="GibbleZone" unique_id=900363518]
 
-[node name="1,1" parent="GibbleZone/floor1" unique_id=1068422654 instance=ExtResource("11_02yj1")]
+[node name="1,1" parent="GibbleZone/floor1" unique_id=1068422654 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50245667, -10.684728)
 
-[node name="2,1" parent="GibbleZone/floor1" unique_id=19478470 instance=ExtResource("11_02yj1")]
+[node name="2,1" parent="GibbleZone/floor1" unique_id=19478470 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7569175, 0.50245667, -10.684728)
 
-[node name="1,2" parent="GibbleZone/floor1" unique_id=1761488857 instance=ExtResource("11_02yj1")]
+[node name="1,2" parent="GibbleZone/floor1" unique_id=1761488857 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50245667, -2.4712372)
 
-[node name="1,3" parent="GibbleZone/floor1" unique_id=863655115 instance=ExtResource("11_02yj1")]
+[node name="1,3" parent="GibbleZone/floor1" unique_id=863655115 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50245667, 5.3038435)
 
-[node name="2,3" parent="GibbleZone/floor1" unique_id=54543975 instance=ExtResource("11_02yj1")]
+[node name="2,3" parent="GibbleZone/floor1" unique_id=54543975 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.085, 0.50245667, 5.304)
 
 [node name="floor2" type="Node3D" parent="GibbleZone" unique_id=718110400]
 
-[node name="1,1" parent="GibbleZone/floor2" unique_id=1379168876 instance=ExtResource("11_02yj1")]
+[node name="1,1" parent="GibbleZone/floor2" unique_id=1379168876 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.770287, -10.684728)
 
-[node name="2,1" parent="GibbleZone/floor2" unique_id=1552957527 instance=ExtResource("11_02yj1")]
+[node name="2,1" parent="GibbleZone/floor2" unique_id=1552957527 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7569175, 7.770287, -10.684728)
 
-[node name="1,2" parent="GibbleZone/floor2" unique_id=771157686 instance=ExtResource("11_02yj1")]
+[node name="1,2" parent="GibbleZone/floor2" unique_id=771157686 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.770287, -2.4712372)
 
-[node name="1,3" parent="GibbleZone/floor2" unique_id=542413336 instance=ExtResource("11_02yj1")]
+[node name="1,3" parent="GibbleZone/floor2" unique_id=542413336 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.770287, 3.802074)
 
-[node name="2,3" parent="GibbleZone/floor2" unique_id=521675659 instance=ExtResource("11_02yj1")]
+[node name="2,3" parent="GibbleZone/floor2" unique_id=521675659 instance=ExtResource("14_32wrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5999193, 7.770287, 3.8022304)
 
 [node name="Blockades" type="Node3D" parent="." unique_id=439952198]
 
 [node name="Decal" type="Decal" parent="." unique_id=1890716628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2411671, 0.4547677, 4.971337)
-texture_albedo = ExtResource("12_k3u8v")
+texture_albedo = ExtResource("15_0drri")
 emission_energy = 6.52
 modulate = Color(0.94349706, 0.7212604, 0, 1)
+
+[node name="decorations" type="Node3D" parent="." unique_id=868994339]
+
+[node name="metalshelf" parent="decorations" unique_id=1556332410 instance=ExtResource("13_ienkx")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.209, 1.4843943, -0.06077385, 0.78123903)
+
+[node name="metalshelf2" parent="decorations" unique_id=397736100 instance=ExtResource("13_ienkx")]
+transform = Transform3D(-1.0927847e-08, 0, 0.209, 0, 0.25, 0, -0.25, 0, -9.135681e-09, 4.216977, -0.06077385, 3.3246155)
+
+[node name="metalshelf3" parent="decorations" unique_id=877984887 instance=ExtResource("13_ienkx")]
+transform = Transform3D(-0.25, 0, -1.8271361e-08, 0, 0.25, 0, 2.1855694e-08, 0, -0.209, 1.4843943, -0.06077385, 5.444835)
 
 [connection signal="input_event" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_input_event"]
 [connection signal="mouse_entered" from="Interactables/LowPolybed/Collision" to="Interactables/LowPolybed/Collision" method="_on_mouse_entered"]

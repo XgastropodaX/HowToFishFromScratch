@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cg1orqq13i5tg" path="res://gamemanager/game_manager.tscn" id="1_fo4em"]
 [ext_resource type="PackedScene" uid="uid://c8xulrl7uge1t" path="res://player/player.tscn" id="2_xxrkp"]
-[ext_resource type="PackedScene" uid="uid://micgqgikyxmq" path="res://trenchbroom/testbroom.tscn" id="3_0cbvj"]
+[ext_resource type="PackedScene" uid="uid://micgqgikyxmq" path="res://levels/testbroom.tscn" id="3_0cbvj"]
 [ext_resource type="PackedScene" uid="uid://bxyhoca7c8hau" path="res://HUD/menus.tscn" id="3_xxrkp"]
 [ext_resource type="PackedScene" uid="uid://cusvlf5f1thoh" path="res://inventory.tscn" id="4_0cbvj"]
 [ext_resource type="PackedScene" uid="uid://ciwprio80q7ir" path="res://systems/boards.tscn" id="5_pyiax"]

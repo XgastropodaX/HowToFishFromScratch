@@ -1,0 +1,12 @@
+newmtl ceiling
+map_Kd textures/ceiling.png
+
+newmtl floor
+map_Kd textures/floor.png
+
+newmtl skip
+map_Kd textures/skip.png
+
+newmtl wall
+map_Kd textures/wall.png
+
